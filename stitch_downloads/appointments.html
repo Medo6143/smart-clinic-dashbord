@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Clinic - إدارة المواعيد</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Cairo:wght@400;500;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#0066cc",
+              "on-primary-fixed": "#001b3e",
+              "primary-fixed": "#d7e3ff",
+              "on-secondary-container": "#006f63",
+              "on-surface-variant": "#414753",
+              "surface-container-low": "#edf4ff",
+              "outline": "#727784",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#aac7ff",
+              "on-tertiary-fixed-variant": "#832600",
+              "secondary-fixed-dim": "#59dbc7",
+              "on-tertiary-container": "#ffe3da",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#e8f2ff",
+              "primary": "#004e9f",
+              "surface-tint": "#005cba",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#091d2e",
+              "surface-container-high": "#d9eaff",
+              "on-tertiary-fixed": "#390c00",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-secondary-fixed": "#00201c",
+              "error": "#ba1a1a",
+              "inverse-primary": "#aac7ff",
+              "on-error-container": "#93000a",
+              "surface-bright": "#f7f9ff",
+              "tertiary": "#932c00",
+              "surface-container": "#e3efff",
+              "secondary-fixed": "#79f7e3",
+              "inverse-surface": "#203243",
+              "on-primary-fixed-variant": "#00458e",
+              "on-secondary-fixed-variant": "#005047",
+              "surface-dim": "#c9dcf3",
+              "secondary-container": "#76f4e0",
+              "outline-variant": "#c1c6d5",
+              "surface-variant": "#d1e4fb",
+              "secondary": "#006b5f",
+              "on-secondary": "#ffffff",
+              "surface": "#f7f9ff",
+              "surface-container-highest": "#d1e4fb",
+              "tertiary-fixed": "#ffdbd0",
+              "tertiary-container": "#bc3c02",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#091d2e",
+              "background": "#f7f9ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "cairo": ["Cairo"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Cairo', sans-serif; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      .editorial-shadow { box-shadow: 0 12px 40px rgba(9, 29, 46, 0.06); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden">
+<!-- SideNavBar (Authority Source: JSON & Design System) -->
+<aside class="h-screen w-72 fixed right-0 top-0 bg-[#edf4ff] flex flex-col py-8 border-l border-[#c1c6d5]/15 z-50 rtl">
+<div class="px-8 mb-8">
+<h1 class="font-black text-xl text-[#004e9f]">Smart Clinic</h1>
+</div>
+<div class="flex items-center px-8 mb-10 gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary-fixed">
+<img alt="د. أحمد علي" class="w-full h-full object-cover" data-alt="professional portrait of a middle-aged male doctor with a kind smile, wearing a white coat and stethoscope in a bright clinic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA92TbbseKgXE25EI9UZ4dPre7rN5FjOh5Ehi8dfAR3n4HqG_qFjkdTGXFSIEfvPzFBSu2l8aCWUSy3rvLxli59GPIbFMXoOKZAyXtH9HhlkBWGGdjAuED_otADChgOMnv1WNtIzrwcQXPkZ5Tvd1GZAJwMIISWKn_8CGQH3t1A8dJ6wrBYfMbctU5eLB3WgI4gv788kertuTPpqee5SMoAofL0RebuLTyELGYoprmeGvnxEAzlllrjJMtUIXFZXOGp8yPy-XOSi5f6"/>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">د. أحمد علي</p>
+<p class="text-xs text-on-surface/60">مدير النظام</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">لوحة القيادة</span>
+</a>
+<!-- Active State Logic: Mapping to "المواعيد" -->
+<a class="flex items-center gap-4 bg-gradient-to-l from-[#004e9f] to-[#0066cc] text-white rounded-l-full my-1 mr-4 pr-6 py-3 shadow-lg" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-medium">المواعيد</span>
+</a>
+<a class="flex items-center gap-4 text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-medium">المرضى</span>
+</a>
+<a class="flex items-center gap-4 text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-medium">الرسائل</span>
+</a>
+<a class="flex items-center gap-4 text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-medium">الوصفات</span>
+</a>
+<a class="flex items-center gap-4 text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-medium">التقارير</span>
+</a>
+<a class="flex items-center gap-4 text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">الإعدادات</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-primary hover:bg-primary-container text-white py-3 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-md">
+<span class="material-symbols-outlined">add</span>
+<span class="font-bold">موعد جديد</span>
+</button>
+<a class="flex items-center gap-4 text-[#091d2e]/60 mt-6 pr-6 py-3 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">تسجيل خروج</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="mr-72 min-h-screen p-8 lg:p-12 bg-surface">
+<!-- Header Section with Tonal Layering -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+<div>
+<h2 class="text-3xl font-black text-on-surface tracking-tight mb-2">إدارة المواعيد</h2>
+<p class="text-on-surface/60 font-medium">نظرة عامة على جدول العيادة اليوم والأسابيع القادمة</p>
+</div>
+<div class="flex items-center bg-surface-container-low p-1.5 rounded-full editorial-shadow">
+<button class="px-6 py-2 rounded-full text-sm font-bold transition-all bg-white text-primary editorial-shadow">
+                    قائمة المواعيد
+                </button>
+<button class="px-6 py-2 rounded-full text-sm font-medium text-on-surface/60 hover:text-primary transition-all">
+                    التقويم الشهري
+                </button>
+</div>
+</header>
+<!-- Filters Section - Asymmetric Bento Pattern -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+<div class="lg:col-span-8 bg-surface-container-low p-6 rounded-xl flex flex-wrap items-center gap-4">
+<div class="relative flex-1 min-w-[240px]">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface/40">search</span>
+<input class="w-full pr-12 pl-4 py-3 bg-white border-none rounded-lg focus:ring-2 focus:ring-primary/20 text-sm font-medium" placeholder="البحث باسم المريض..." type="text"/>
+</div>
+<div class="relative min-w-[180px]">
+<select class="w-full appearance-none pr-4 pl-10 py-3 bg-white border-none rounded-lg focus:ring-2 focus:ring-primary/20 text-sm font-medium">
+<option>كل الأطباء</option>
+<option>د. أحمد علي</option>
+<option>د. سارة محمود</option>
+<option>د. خالد حسن</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface/40 pointer-events-none">expand_more</span>
+</div>
+<div class="relative min-w-[180px]">
+<input class="w-full px-4 py-3 bg-white border-none rounded-lg focus:ring-2 focus:ring-primary/20 text-sm font-medium text-on-surface/60" type="date"/>
+</div>
+</div>
+<div class="lg:col-span-4 bg-primary text-white p-6 rounded-xl flex items-center justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-sm opacity-80 mb-1">إجمالي مواعيد اليوم</p>
+<p class="text-4xl font-black">24</p>
+</div>
+<div class="relative z-10 text-right">
+<div class="flex items-center gap-2 mb-1 justify-end">
+<span class="text-xs bg-white/20 px-2 py-0.5 rounded">8 مؤكدة</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<span class="text-xs bg-white/20 px-2 py-0.5 rounded">3 ملغاة</span>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute -bottom-4 -left-4 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition-transform"></div>
+</div>
+</section>
+<!-- Appointments List - Editorial Card Flow -->
+<section class="space-y-4">
+<!-- Appointment Row 1 (Confirmed) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl editorial-shadow hover:translate-y-[-2px] transition-all flex flex-col md:flex-row items-center gap-6 group">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+<img alt="سارة أحمد" class="w-full h-full object-cover" data-alt="close up profile of a young middle eastern woman with dark hair and a warm friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPHIrK3ybmFTgc6cDXdRIZuymifNWPxXeYwJdOSllgYFz_Q6KWerNhdeDIbmTKO6DSioBiP5-CpdJE9VC3gwiPLTwEED8YG0MBmKp3JdWGXFKsftvsj9QZ2HsWrr8iZXPtuwj2IhrldFkIht5J4Ai1uGX-0ZfvqCJsna2k70dGqVUlZWo1ScPpXnTTKGvNYq2QgpdMT0NIedq11PIahf6nGWfr_GHWP6Ou_JVf-esRElkKlwY5UVBxIGdX6cqQdQYWFiA8kr-G-mP_"/>
+</div>
+<div>
+<h4 class="font-bold text-lg text-on-surface">سارة أحمد</h4>
+<p class="text-sm text-on-surface/50">رقم الملف: #MC-4501</p>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 flex-[2]">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">الوقت</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">schedule</span>
+<span class="font-bold text-on-surface">10:30 صباحاً</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">النوع</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg">video_camera_front</span>
+<span class="font-bold text-on-surface">أونلاين</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">الحالة</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold w-fit">
+                            مؤكد
+                        </span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="إعادة جدولة">
+<span class="material-symbols-outlined">event_repeat</span>
+</button>
+<button class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors" title="إلغاء">
+<span class="material-symbols-outlined">cancel</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest px-4 py-2 rounded-lg text-sm font-bold text-primary transition-all">
+                        التفاصيل
+                    </button>
+</div>
+</div>
+<!-- Appointment Row 2 (Pending) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl editorial-shadow hover:translate-y-[-2px] transition-all flex flex-col md:flex-row items-center gap-6">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+<img alt="محمد خالد" class="w-full h-full object-cover" data-alt="headshot of a mature middle eastern man with short graying hair and glasses looking professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAan9xugy0CWMkbh2ayPRGswOlvHM8E-0k5O5tlKjN-l-fk3KVcuWj8X9H9kJ7vU5fryeFz-P0kdBv2eKaL0bx_xwmEZEQ_8XkvhlwgP1QVG1cmyTuUdS8enX07DMoFTUDipVSNVurw9HlGbE0hSDYdwse_F53HOwfmHPCKCQuMTCHpuvuG8yi6Re8XrcY4OESMjiuB1f5J1d_UA-GFzXmbhkC0a6NaCyn7zKHuvWUxn0ufGqk-HPa0eoTa74reVWG5HnSxScge4vFI"/>
+</div>
+<div>
+<h4 class="font-bold text-lg text-on-surface">محمد خالد</h4>
+<p class="text-sm text-on-surface/50">رقم الملف: #MC-2289</p>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 flex-[2]">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">الوقت</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">schedule</span>
+<span class="font-bold text-on-surface">11:15 صباحاً</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">النوع</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">meeting_room</span>
+<span class="font-bold text-on-surface">في العيادة</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">الحالة</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-xs font-bold w-fit">
+                            قيد الانتظار
+                        </span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="إعادة جدولة">
+<span class="material-symbols-outlined">event_repeat</span>
+</button>
+<button class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors" title="إلغاء">
+<span class="material-symbols-outlined">cancel</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest px-4 py-2 rounded-lg text-sm font-bold text-primary transition-all">
+                        التفاصيل
+                    </button>
+</div>
+</div>
+<!-- Appointment Row 3 (Cancelled) -->
+<div class="bg-surface-container-lowest/60 p-6 rounded-xl border-dashed border-2 border-outline-variant/20 flex flex-col md:flex-row items-center gap-6 opacity-60">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full overflow-hidden bg-surface-container-high shrink-0 grayscale">
+<img alt="ليلى يوسف" class="w-full h-full object-cover" data-alt="portrait of a young girl with curly hair and a gentle expression in soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxdKaEVlVtq41aB52QCBFpG6-5-4YWhOcHI_Q90-TUL-wDlWF-7UQWWY4p74gq4YCEG7E46QJn4Z_m7famR-4yEsV4RgxC7F2BUf9r7FRX0TGrEJetwySSugQC0Ais_odq0XBUWFLbo_TxAC9UVAqAGBqV3sOiUTH9rvGkaRfJc_ByCUcbwYC1jn27TpTOU89TjC2ePmgwS9G6bxXCUOcpNFOQpoKNP3TWUl_pH7qD6pT5-fxvIU7yGNWy-E3tzvkqPCZjY2ct_seW"/>
+</div>
+<div>
+<h4 class="font-bold text-lg text-on-surface">ليلى يوسف</h4>
+<p class="text-sm text-on-surface/50">رقم الملف: #MC-9012</p>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 flex-[2]">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">الوقت</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface/40 text-lg">schedule</span>
+<span class="font-bold text-on-surface/40">01:00 ظهراً</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">النوع</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface/40 text-lg">meeting_room</span>
+<span class="font-bold text-on-surface/40">في العيادة</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">الحالة</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-error-container text-on-error-container text-xs font-bold w-fit">
+                            ملغى
+                        </span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="bg-surface-container-high px-6 py-2 rounded-lg text-sm font-bold text-on-surface/40 cursor-not-allowed">
+                        تم الإلغاء
+                    </button>
+</div>
+</div>
+<!-- Appointment Row 4 (Confirmed) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl editorial-shadow hover:translate-y-[-2px] transition-all flex flex-col md:flex-row items-center gap-6 group">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+<img alt="أحمد محمود" class="w-full h-full object-cover" data-alt="friendly smiling young man with light beard and short dark hair in a casual clean setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk_h3DizFPto2-3twHsB6VBKYqsfbR6AFfy770ve0IIYhDMRsa9Bt58sz99hThuXwp-j9sEAqHTID9Z6PT_YhQSORt6alks950cIkx7U3qoGODxGdXjAvVOqaFPmmsHYmzvSRmNRbbhkZyu-malprGc9Y3vPiV_SEh5be_qRodKYr1gujMC9p5wfogWYzeI4FeCW6aEsLeZfzU6MndfCNkO7WACZJxnrg9I8TkJ6iv455O4n0UpKFxBdwTksukYPeTLJEHSwoOeJOA"/>
+</div>
+<div>
+<h4 class="font-bold text-lg text-on-surface">أحمد محمود</h4>
+<p class="text-sm text-on-surface/50">رقم الملف: #MC-3344</p>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 flex-[2]">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">الوقت</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">schedule</span>
+<span class="font-bold text-on-surface">02:30 ظهراً</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">النوع</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg">video_camera_front</span>
+<span class="font-bold text-on-surface">أونلاين</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-on-surface/40 font-bold mb-1">الحالة</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold w-fit">
+                            مؤكد
+                        </span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="إعادة جدولة">
+<span class="material-symbols-outlined">event_repeat</span>
+</button>
+<button class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors" title="إلغاء">
+<span class="material-symbols-outlined">cancel</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest px-4 py-2 rounded-lg text-sm font-bold text-primary transition-all">
+                        التفاصيل
+                    </button>
+</div>
+</div>
+</section>
+<!-- Pagination Section -->
+<footer class="mt-12 flex justify-between items-center py-6 border-t border-outline-variant/10">
+<p class="text-sm text-on-surface/50 font-medium">عرض 1-4 من أصل 24 موعداً</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface/40 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors font-bold">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors font-bold">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface/40 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</footer>
+</main>
+<!-- FAB for New Appointment (Contextual Suppression Logic applied, but kept for main dashboard relevance) -->
+<button class="md:hidden fixed bottom-8 left-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

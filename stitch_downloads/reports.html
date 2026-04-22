@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Cairo:wght@400;500;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#0066cc",
+              "on-primary-fixed": "#001b3e",
+              "primary-fixed": "#d7e3ff",
+              "on-secondary-container": "#006f63",
+              "on-surface-variant": "#414753",
+              "surface-container-low": "#edf4ff",
+              "outline": "#727784",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#aac7ff",
+              "on-tertiary-fixed-variant": "#832600",
+              "secondary-fixed-dim": "#59dbc7",
+              "on-tertiary-container": "#ffe3da",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#e8f2ff",
+              "primary": "#004e9f",
+              "surface-tint": "#005cba",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#091d2e",
+              "surface-container-high": "#d9eaff",
+              "on-tertiary-fixed": "#390c00",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-secondary-fixed": "#00201c",
+              "error": "#ba1a1a",
+              "inverse-primary": "#aac7ff",
+              "on-error-container": "#93000a",
+              "surface-bright": "#f7f9ff",
+              "tertiary": "#932c00",
+              "surface-container": "#e3efff",
+              "secondary-fixed": "#79f7e3",
+              "inverse-surface": "#203243",
+              "on-primary-fixed-variant": "#00458e",
+              "on-secondary-fixed-variant": "#005047",
+              "surface-dim": "#c9dcf3",
+              "secondary-container": "#76f4e0",
+              "outline-variant": "#c1c6d5",
+              "surface-variant": "#d1e4fb",
+              "secondary": "#006b5f",
+              "on-secondary": "#ffffff",
+              "surface": "#f7f9ff",
+              "surface-container-highest": "#d1e4fb",
+              "tertiary-fixed": "#ffdbd0",
+              "tertiary-container": "#bc3c02",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#091d2e",
+              "background": "#f7f9ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "Cairo"],
+              "body": ["Inter", "Cairo"],
+              "label": ["Inter", "Cairo"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Cairo', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow { box-shadow: 0 12px 40px rgba(9, 29, 46, 0.06); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (The Anchor) -->
+<aside class="h-screen w-72 fixed right-0 top-0 bg-[#edf4ff] flex flex-col py-8 border-l border-[#c1c6d5]/15 z-40">
+<div class="px-8 mb-8">
+<h1 class="font-black text-xl text-[#004e9f]">Smart Clinic</h1>
+</div>
+<div class="flex items-center px-8 mb-10 gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border-2 border-primary/10">
+<img alt="Clinic Admin" class="w-full h-full object-cover" data-alt="professional portrait of a middle-aged male doctor with glasses and a kind smile, clinic office background, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqEB1WXtY3BAMOwR4k9iVCJRD20OSyD2CZpgVl0Oo8jBC1wxg5Cn17d7NpjlbrKY1qv6HnuUKq2pbj_pLWtN1BFTkyU0oBUFuWUV6HYuJHHwdqnbSFHcG-eTIz12JbrYiXmbRwiuWu057eCA_VT0vW5TEeRUIKDUKJwysIdynmtuctMKQvVgrRwdHjFinnd8zpNyECDYVuSJiGSbcRXI2snGcqhO3YzkFnQwwV3mxmeCAK5e2CQfiDJIgDNgBIJNVqQp8gK3v0jTJI"/>
+</div>
+<div>
+<p class="font-bold text-on-surface leading-tight text-md">د. أحمد علي</p>
+<p class="text-xs text-on-surface/60">مدير النظام</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 group" href="#">
+<span class="material-symbols-outlined ml-3 group-hover:text-primary">dashboard</span>
+<span>لوحة القيادة</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 group" href="#">
+<span class="material-symbols-outlined ml-3 group-hover:text-primary">calendar_today</span>
+<span>المواعيد</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 group" href="#">
+<span class="material-symbols-outlined ml-3 group-hover:text-primary">group</span>
+<span>المرضى</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 group" href="#">
+<span class="material-symbols-outlined ml-3 group-hover:text-primary">mail</span>
+<span>الرسائل</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 group" href="#">
+<span class="material-symbols-outlined ml-3 group-hover:text-primary">description</span>
+<span>الوصفات</span>
+</a>
+<!-- Active Tab: Reports -->
+<a class="flex items-center bg-gradient-to-l from-[#004e9f] to-[#0066cc] text-white rounded-l-full my-1 mr-4 pr-6 py-3 shadow-lg" href="#">
+<span class="material-symbols-outlined ml-3" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="font-medium">التقارير</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 group" href="#">
+<span class="material-symbols-outlined ml-3 group-hover:text-primary">settings</span>
+<span>الإعدادات</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-primary text-white py-3 rounded-xl flex items-center justify-center gap-2 font-bold mb-6 hover:shadow-lg transition-all scale-95 active:scale-90">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>موعد جديد</span>
+</button>
+<a class="flex items-center text-[#091d2e]/60 pr-6 py-4 hover:text-error transition-colors border-t border-outline-variant/20" href="#">
+<span class="material-symbols-outlined ml-3">logout</span>
+<span>تسجيل خروج</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 mr-72 p-10 bg-surface min-h-screen">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-4xl font-black text-on-surface tracking-tight mb-2">التقارير والتحليلات</h2>
+<p class="text-on-surface/60 font-medium">مراجعة أداء العيادة للفترة: <span class="text-primary">1 مارس - 31 مارس 2024</span></p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest text-on-surface border border-outline-variant/20 rounded-lg hover:bg-surface-container-low transition-colors font-semibold editorial-shadow">
+<span class="material-symbols-outlined text-xl">calendar_month</span>
+<span>تغيير الفترة</span>
+</button>
+<div class="flex bg-surface-container-high rounded-lg p-1">
+<button class="px-5 py-2.5 bg-primary text-white rounded-md shadow-sm flex items-center gap-2 font-bold">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+<span>PDF</span>
+</button>
+<button class="px-5 py-2.5 text-on-surface/70 hover:text-on-surface flex items-center gap-2 font-bold">
+<span class="material-symbols-outlined">table_chart</span>
+<span>Excel</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Financial Summary Cards -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-8 rounded-xl editorial-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="bg-primary/10 p-3 rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-secondary font-bold text-sm bg-secondary-container/30 px-2 py-1 rounded">+12.5%</span>
+</div>
+<p class="text-on-surface/50 text-sm font-bold mb-1">إجمالي الإيرادات</p>
+<h3 class="text-3xl font-black text-primary">45,820 <span class="text-lg font-bold">ر.س</span></h3>
+<div class="mt-4 h-1 bg-surface-container-low rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[75%]"></div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-8 rounded-xl editorial-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="bg-tertiary/10 p-3 rounded-lg text-tertiary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<span class="text-tertiary font-bold text-sm bg-tertiary-fixed/30 px-2 py-1 rounded">+4.2%</span>
+</div>
+<p class="text-on-surface/50 text-sm font-bold mb-1">إجمالي المصروفات</p>
+<h3 class="text-3xl font-black text-on-surface">12,400 <span class="text-lg font-bold">ر.س</span></h3>
+<div class="mt-4 h-1 bg-surface-container-low rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[30%]"></div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-8 rounded-xl editorial-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="bg-secondary/10 p-3 rounded-lg text-secondary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="text-secondary font-bold text-sm bg-secondary-container/30 px-2 py-1 rounded">+18.3%</span>
+</div>
+<p class="text-on-surface/50 text-sm font-bold mb-1">صافي الربح</p>
+<h3 class="text-3xl font-black text-secondary">33,420 <span class="text-lg font-bold">ر.س</span></h3>
+<div class="mt-4 h-1 bg-surface-container-low rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[60%]"></div>
+</div>
+</div>
+<!-- Main Trends Chart (Asymmetric) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl editorial-shadow">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-xl font-black">اتجاهات الحجوزات</h4>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-sm text-on-surface/60">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span>هذا الشهر</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface/60">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span>الشهر السابق</span>
+</div>
+</div>
+</div>
+<div class="h-64 flex items-end gap-4 px-4 relative">
+<!-- Grid Lines Simulated -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-on-surface/30 w-full h-0"></div>
+<div class="border-t border-on-surface/30 w-full h-0"></div>
+<div class="border-t border-on-surface/30 w-full h-0"></div>
+<div class="border-t border-on-surface/30 w-full h-0"></div>
+</div>
+<!-- Bars -->
+<div class="flex-1 flex flex-col justify-end group cursor-pointer">
+<div class="w-full bg-primary h-[40%] rounded-t-sm group-hover:opacity-80 transition-all"></div>
+<p class="text-center text-[10px] mt-2 font-bold opacity-40">الأسبوع 1</p>
+</div>
+<div class="flex-1 flex flex-col justify-end group cursor-pointer">
+<div class="w-full bg-primary h-[70%] rounded-t-sm group-hover:opacity-80 transition-all"></div>
+<p class="text-center text-[10px] mt-2 font-bold opacity-40">الأسبوع 2</p>
+</div>
+<div class="flex-1 flex flex-col justify-end group cursor-pointer">
+<div class="w-full bg-primary h-[55%] rounded-t-sm group-hover:opacity-80 transition-all"></div>
+<p class="text-center text-[10px] mt-2 font-bold opacity-40">الأسبوع 3</p>
+</div>
+<div class="flex-1 flex flex-col justify-end group cursor-pointer">
+<div class="w-full bg-primary h-[90%] rounded-t-sm group-hover:opacity-80 transition-all"></div>
+<p class="text-center text-[10px] mt-2 font-bold opacity-40">الأسبوع 4</p>
+</div>
+</div>
+</div>
+<!-- Demographics (Circular/Bento Style) -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl editorial-shadow flex flex-col justify-between">
+<div>
+<h4 class="text-xl font-black mb-1">ديموغرافية المرضى</h4>
+<p class="text-sm text-on-surface/50 mb-8">التوزيع حسب الفئة العمرية</p>
+</div>
+<div class="relative w-48 h-48 mx-auto mb-6">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="40, 100" stroke-width="6"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="30, 100" stroke-dashoffset="-40" stroke-width="6"></path>
+<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="30, 100" stroke-dashoffset="-70" stroke-width="6"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-black text-on-surface">1,240</span>
+<span class="text-[10px] uppercase tracking-widest font-bold opacity-40">مريض كلي</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs font-bold">أطفال (0-18)</span>
+</div>
+<span class="text-xs font-bold">40%</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold">بالغين (19-60)</span>
+</div>
+<span class="text-xs font-bold">30%</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-xs font-bold">كبار سن (60+)</span>
+</div>
+<span class="text-xs font-bold">30%</span>
+</div>
+</div>
+</div>
+<!-- Recent Expenses Table (Tonal Layering) -->
+<div class="col-span-12 bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-xl font-black">سجل المصروفات الأخير</h4>
+<button class="text-primary text-sm font-bold hover:underline">عرض الكل</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-right border-separate border-spacing-y-3">
+<thead>
+<tr class="text-on-surface/50 text-sm font-bold">
+<th class="pr-6 pb-2">التاريخ</th>
+<th class="pb-2">البند</th>
+<th class="pb-2">الفئة</th>
+<th class="pb-2">الحالة</th>
+<th class="pl-6 pb-2">المبلغ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-surface-container-lowest editorial-shadow rounded-lg">
+<td class="pr-6 py-4 font-medium rounded-r-lg">24 مارس 2024</td>
+<td class="py-4 font-bold">أدوية ومستلزمات طبية</td>
+<td class="py-4"><span class="bg-surface-container p-2 rounded-lg text-xs font-bold text-on-surface-variant">مستلزمات</span></td>
+<td class="py-4"><span class="text-secondary flex items-center gap-1 text-xs font-bold"><span class="material-symbols-outlined text-sm">check_circle</span> مكتمل</span></td>
+<td class="pl-6 py-4 font-black text-tertiary rounded-l-lg text-left">4,200 ر.س</td>
+</tr>
+<tr class="bg-surface-container-lowest editorial-shadow rounded-lg">
+<td class="pr-6 py-4 font-medium rounded-r-lg">21 مارس 2024</td>
+<td class="py-4 font-bold">صيانة أجهزة الأشعة</td>
+<td class="py-4"><span class="bg-surface-container p-2 rounded-lg text-xs font-bold text-on-surface-variant">صيانة</span></td>
+<td class="py-4"><span class="text-secondary flex items-center gap-1 text-xs font-bold"><span class="material-symbols-outlined text-sm">check_circle</span> مكتمل</span></td>
+<td class="pl-6 py-4 font-black text-tertiary rounded-l-lg text-left">1,500 ر.س</td>
+</tr>
+<tr class="bg-surface-container-lowest editorial-shadow rounded-lg">
+<td class="pr-6 py-4 font-medium rounded-r-lg">18 مارس 2024</td>
+<td class="py-4 font-bold">فواتير الكهرباء والمياه</td>
+<td class="py-4"><span class="bg-surface-container p-2 rounded-lg text-xs font-bold text-on-surface-variant">خدمات</span></td>
+<td class="py-4"><span class="text-on-surface/40 flex items-center gap-1 text-xs font-bold"><span class="material-symbols-outlined text-sm">schedule</span> قيد المعالجة</span></td>
+<td class="pl-6 py-4 font-black text-tertiary rounded-l-lg text-left">850 ر.س</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-20 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-[#c1c6d5]/15 pt-12">
+<p class="font-['Cairo'] text-sm text-[#932c00]">© 2024 سمارت كلينيك. جميع الحقوق محفوظة</p>
+<div class="flex gap-8">
+<a class="text-[#091d2e]/50 text-sm hover:underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">سياسة الخصوصية</a>
+<a class="text-[#091d2e]/50 text-sm hover:underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">الشروط والأحكام</a>
+<a class="text-[#091d2e]/50 text-sm hover:underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">خريطة الموقع</a>
+</div>
+</footer>
+</main>
+</body></html>

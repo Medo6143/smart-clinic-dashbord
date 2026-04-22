@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Cairo:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#0066cc",
+              "on-primary-fixed": "#001b3e",
+              "primary-fixed": "#d7e3ff",
+              "on-secondary-container": "#006f63",
+              "on-surface-variant": "#414753",
+              "surface-container-low": "#edf4ff",
+              "outline": "#727784",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#aac7ff",
+              "on-tertiary-fixed-variant": "#832600",
+              "secondary-fixed-dim": "#59dbc7",
+              "on-tertiary-container": "#ffe3da",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#e8f2ff",
+              "primary": "#004e9f",
+              "surface-tint": "#005cba",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#091d2e",
+              "surface-container-high": "#d9eaff",
+              "on-tertiary-fixed": "#390c00",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-secondary-fixed": "#00201c",
+              "error": "#ba1a1a",
+              "inverse-primary": "#aac7ff",
+              "on-error-container": "#93000a",
+              "surface-bright": "#f7f9ff",
+              "tertiary": "#932c00",
+              "surface-container": "#e3efff",
+              "secondary-fixed": "#79f7e3",
+              "inverse-surface": "#203243",
+              "on-primary-fixed-variant": "#00458e",
+              "on-secondary-fixed-variant": "#005047",
+              "surface-dim": "#c9dcf3",
+              "secondary-container": "#76f4e0",
+              "outline-variant": "#c1c6d5",
+              "surface-variant": "#d1e4fb",
+              "secondary": "#006b5f",
+              "on-secondary": "#ffffff",
+              "surface": "#f7f9ff",
+              "surface-container-highest": "#d1e4fb",
+              "tertiary-fixed": "#ffdbd0",
+              "tertiary-container": "#bc3c02",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#091d2e",
+              "background": "#f7f9ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "Cairo"],
+              "body": ["Inter", "Cairo"],
+              "label": ["Inter", "Cairo"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Cairo', sans-serif; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="h-screen w-72 fixed right-0 top-0 border-l-0 rtl bg-[#edf4ff] flex flex-col py-8 border-l border-[#c1c6d5]/15 z-40">
+<div class="px-8 mb-8">
+<span class="font-black text-xl text-[#004e9f]">Smart Clinic</span>
+</div>
+<div class="flex items-center px-8 mb-10 gap-3">
+<img alt="Clinic Admin" class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="professional portrait of a middle-aged male doctor with glasses in a white coat, friendly expression, clean medical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS4A0jiIoTHdR0DaWqI6Cv5qWoc2Cs4ye9nvJsH5dyZxpmP_J1-c_SMz2L3w6mcTLFOoEQsisHuqmmXIkuq-wpA5qd-mpEiSvr90mfVyTKGHO__XGvzeJjxiA4WjiF7Av6KydcVLLlcDUZ9XeEwn8wwvNWnCEZ5pVBgV3UV_hc-GdOde4S-2uGsQc-gc-bZJ7WT_MaGCa2k6ZBb5BlyCC3un0ENm3Oa8xek7MQSZN0w1II8bLtwwmDYFyqfNidQ1bKkH4sTFGBy4PF"/>
+<div>
+<p class="font-['Cairo'] text-md font-bold text-on-surface">د. أحمد علي</p>
+<p class="text-xs text-on-surface/60">مدير النظام</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="dashboard">dashboard</span>
+<span>لوحة القيادة</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="calendar_today">calendar_today</span>
+<span>المواعيد</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="group">group</span>
+<span>المرضى</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="mail">mail</span>
+<span>الرسائل</span>
+</a>
+<!-- ACTIVE TAB: الوصفات -->
+<a class="flex items-center bg-gradient-to-l from-[#004e9f] to-[#0066cc] text-white rounded-l-full my-1 mr-4 pr-6 py-3 shadow-lg font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="description">description</span>
+<span>الوصفات</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="bar_chart">bar_chart</span>
+<span>التقارير</span>
+</a>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-3 font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="settings">settings</span>
+<span>الإعدادات</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-primary-container text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-md hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>موعد جديد</span>
+</button>
+<a class="flex items-center text-[#091d2e]/60 hover:pr-8 transition-all pr-6 py-4 mt-4 font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="logout">logout</span>
+<span>تسجيل خروج</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="mr-72 min-h-screen p-8 lg:p-12">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-12">
+<div>
+<h1 class="text-3xl font-black text-on-surface tracking-tight font-headline mb-2">إدارة الوصفات الطبية</h1>
+<p class="text-on-surface/60 text-lg">عرض وإدارة الوصفات الصادرة ومتابعة حالة المرضى</p>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 shadow-xl hover:shadow-primary/20 transition-all scale-100 active:scale-95">
+<span class="material-symbols-outlined" data-icon="content_paste_go">content_paste_go</span>
+<span>إنشاء وصفة جديدة</span>
+</button>
+</header>
+<!-- Prescription Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="p-3 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+</span>
+<span class="text-primary font-bold text-sm">+12%</span>
+</div>
+<p class="text-on-surface/50 text-sm font-medium">إجمالي الوصفات</p>
+<h3 class="text-2xl font-black text-on-surface">1,284</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="p-3 bg-secondary/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</span>
+<span class="text-secondary font-bold text-sm">92%</span>
+</div>
+<p class="text-on-surface/50 text-sm font-medium">الوصفات المكتملة</p>
+<h3 class="text-2xl font-black text-on-surface">1,150</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="p-3 bg-tertiary/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="pending">pending</span>
+</span>
+<span class="text-tertiary font-bold text-sm">8%</span>
+</div>
+<p class="text-on-surface/50 text-sm font-medium">وصفات نشطة</p>
+<h3 class="text-2xl font-black text-on-surface">134</h3>
+</div>
+</div>
+<!-- Main Dashboard Bento Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Prescription List Table Area -->
+<div class="col-span-12 xl:col-span-8 space-y-6">
+<div class="bg-surface-container-low rounded-xl p-1">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-5 flex items-center justify-between border-b border-outline-variant/10">
+<h2 class="text-xl font-bold text-on-surface">آخر الوصفات الصادرة</h2>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface/40 text-sm" data-icon="search">search</span>
+<input class="pr-10 pl-4 py-2 bg-surface-container-low border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 w-64" placeholder="بحث عن مريض..." type="text"/>
+</div>
+<button class="p-2 bg-surface-container-low rounded-lg text-on-surface/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-right">
+<thead>
+<tr class="bg-surface-container-low/50 text-on-surface/60 text-sm">
+<th class="px-6 py-4 font-bold">المريض</th>
+<th class="px-6 py-4 font-bold">التاريخ</th>
+<th class="px-6 py-4 font-bold">الدواء الأساسي</th>
+<th class="px-6 py-4 font-bold">الحالة</th>
+<th class="px-6 py-4 font-bold">الإجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">س</div>
+<div>
+<p class="font-bold text-on-surface">سارة محمود</p>
+<p class="text-xs text-on-surface/50">ID: #8821</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-on-surface/70">14 أكتوبر 2024</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Amoxicillin 500mg</span>
+<span class="text-xs text-on-surface/50">3 مرات يومياً - 7 أيام</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container/30 text-on-secondary-container text-xs font-bold rounded-full">نشطة</span>
+</td>
+<td class="px-6 py-5">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="text-on-surface/40 hover:text-tertiary p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary font-bold">خ</div>
+<div>
+<p class="font-bold text-on-surface">خالد العتيبي</p>
+<p class="text-xs text-on-surface/50">ID: #7743</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-on-surface/70">12 أكتوبر 2024</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Lipitor 20mg</span>
+<span class="text-xs text-on-surface/50">مرة واحدة مساءً</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container-high text-on-surface/60 text-xs font-bold rounded-full">مكتملة</span>
+</td>
+<td class="px-6 py-5">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="text-on-surface/40 hover:text-tertiary p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary font-bold">م</div>
+<div>
+<p class="font-bold text-on-surface">مريم حسن</p>
+<p class="text-xs text-on-surface/50">ID: #9102</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-on-surface/70">10 أكتوبر 2024</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Ventolin Inhaler</span>
+<span class="text-xs text-on-surface/50">عند الحاجة</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container/30 text-on-secondary-container text-xs font-bold rounded-full">نشطة</span>
+</td>
+<td class="px-6 py-5">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="text-on-surface/40 hover:text-tertiary p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-container-low/20 flex justify-center">
+<button class="text-primary font-bold text-sm flex items-center gap-2 hover:underline">
+                                عرض جميع الوصفات
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Widgets Area -->
+<div class="col-span-12 xl:col-span-4 space-y-8">
+<!-- Digital Signature Area -->
+<div class="bg-surface-container-high rounded-xl p-8 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xl font-black text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="draw">draw</span>
+                            التوقيع الرقمي
+                        </h3>
+<div class="bg-white rounded-lg h-48 border-2 border-dashed border-primary/20 flex items-center justify-center relative group">
+<img alt="Signature Background" class="opacity-20 absolute inset-0 w-full h-full object-cover pointer-events-none" data-alt="subtle abstract background with ink strokes on textured paper, minimalist and professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe4AyAMW_E-TTRiKBkoJ4eXFc04HAbC0LRtws2KIejbF8jiMSXFvSgmiGZl2cIc_f4kiW-qwzJoWNtlnzHVVdEIVJg1p4FDs2n2JyYpDGDDAz4w6BdzDVrpiZFdD7QYKtMuHiHwymYLtWshlLeOoKEmZ404F66WdN8LMtvpdn48UKBxfwqNdmkL1yzFvluiyQufxwpUYnwdjMmDTEN95FH1qYEbuUMy6BGAFjqbcDQOyzB5T0aDH7Nx5B1SVf6DsFHIWf6bp0xh8WN"/>
+<div class="flex flex-col items-center">
+<span class="text-4xl font-['Cairo'] text-primary/40 font-bold mb-2">Signature</span>
+<div class="w-32 h-1 bg-primary/30 rounded-full"></div>
+</div>
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+<span class="bg-white px-4 py-2 rounded-lg shadow-lg text-primary text-sm font-bold">تحديث التوقيع</span>
+</div>
+</div>
+<p class="mt-4 text-xs text-on-surface/50 leading-relaxed">
+                            سيتم إدراج هذا التوقيع تلقائياً في جميع الوصفات الطبية الصادرة. يمكنك تغييره من إعدادات الحساب.
+                        </p>
+</div>
+</div>
+<!-- Prescription Templates Quick Access -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 border border-outline-variant/10">
+<h3 class="font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+                        قوالب سريعة
+                    </h3>
+<div class="space-y-3">
+<button class="w-full text-right p-4 rounded-lg bg-surface-container-low hover:bg-primary-fixed transition-colors flex items-center justify-between group">
+<span class="font-medium text-on-surface">حزمة مضادات حيوية شائعة</span>
+<span class="material-symbols-outlined text-on-surface/30 group-hover:text-primary transition-colors" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-full text-right p-4 rounded-lg bg-surface-container-low hover:bg-primary-fixed transition-colors flex items-center justify-between group">
+<span class="font-medium text-on-surface">علاج نزلات البرد الحادة</span>
+<span class="material-symbols-outlined text-on-surface/30 group-hover:text-primary transition-colors" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-full text-right p-4 rounded-lg bg-surface-container-low hover:bg-primary-fixed transition-colors flex items-center justify-between group">
+<span class="font-medium text-on-surface">خطة مكملات غذائية</span>
+<span class="material-symbols-outlined text-on-surface/30 group-hover:text-primary transition-colors" data-icon="chevron_left">chevron_left</span>
+</button>
+</div>
+</div>
+<!-- Doctor Information Banner -->
+<div class="bg-gradient-to-l from-primary-container to-primary rounded-xl p-6 text-white shadow-xl relative overflow-hidden">
+<span class="material-symbols-outlined absolute -bottom-4 -left-4 text-9xl opacity-10" data-icon="vaccines">vaccines</span>
+<h4 class="font-bold text-lg mb-2">تذكير مهني</h4>
+<p class="text-sm text-white/80 leading-relaxed mb-4">تأكد دائماً من مراجعة الحساسية الدوائية للمريض قبل تأكيد الوصفة الطبية.</p>
+<a class="text-xs font-black uppercase tracking-widest text-secondary-fixed hover:text-white transition-colors" href="#">مراجعة البروتوكول</a>
+</div>
+</div>
+</div>
+<!-- Footer Section (Authority: JSON Styles) -->
+<footer class="mt-20 py-12 border-t border-[#c1c6d5]/15 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-['Cairo'] text-sm text-[#932c00]">© 2024 سمارت كلينيك. جميع الحقوق محفوظة</p>
+<div class="flex gap-8">
+<a class="text-[#091d2e]/50 hover:underline underline-offset-4 transition-opacity opacity-80 hover:opacity-100 text-sm" href="#">سياسة الخصوصية</a>
+<a class="text-[#091d2e]/50 hover:underline underline-offset-4 transition-opacity opacity-80 hover:opacity-100 text-sm" href="#">الشروط والأحكام</a>
+<a class="text-[#091d2e]/50 hover:underline underline-offset-4 transition-opacity opacity-80 hover:opacity-100 text-sm" href="#">خريطة الموقع</a>
+</div>
+</footer>
+</main>
+</body></html>

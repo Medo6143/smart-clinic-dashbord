@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Cairo:wght@400;500;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#0066cc",
+              "on-primary-fixed": "#001b3e",
+              "primary-fixed": "#d7e3ff",
+              "on-secondary-container": "#006f63",
+              "on-surface-variant": "#414753",
+              "surface-container-low": "#edf4ff",
+              "outline": "#727784",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#aac7ff",
+              "on-tertiary-fixed-variant": "#832600",
+              "secondary-fixed-dim": "#59dbc7",
+              "on-tertiary-container": "#ffe3da",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#e8f2ff",
+              "primary": "#004e9f",
+              "surface-tint": "#005cba",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#091d2e",
+              "surface-container-high": "#d9eaff",
+              "on-tertiary-fixed": "#390c00",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-secondary-fixed": "#00201c",
+              "error": "#ba1a1a",
+              "inverse-primary": "#aac7ff",
+              "on-error-container": "#93000a",
+              "surface-bright": "#f7f9ff",
+              "tertiary": "#932c00",
+              "surface-container": "#e3efff",
+              "secondary-fixed": "#79f7e3",
+              "inverse-surface": "#203243",
+              "on-primary-fixed-variant": "#00458e",
+              "on-secondary-fixed-variant": "#005047",
+              "surface-dim": "#c9dcf3",
+              "secondary-container": "#76f4e0",
+              "outline-variant": "#c1c6d5",
+              "surface-variant": "#d1e4fb",
+              "secondary": "#006b5f",
+              "on-secondary": "#ffffff",
+              "surface": "#f7f9ff",
+              "surface-container-highest": "#d1e4fb",
+              "tertiary-fixed": "#ffdbd0",
+              "tertiary-container": "#bc3c02",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#091d2e",
+              "background": "#f7f9ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "Cairo"],
+              "body": ["Inter", "Cairo"],
+              "label": ["Inter", "Cairo"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-hidden h-screen">
+<aside class="h-screen w-72 fixed right-0 top-0 border-l-0 rtl bg-[#edf4ff] dark:bg-[#0d2338] z-50">
+<div class="flex flex-col h-full py-8 border-l border-[#c1c6d5]/15">
+<div class="px-8 mb-8">
+<div class="font-black text-xl text-[#004e9f]">Smart Clinic</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-[#091d2e]/60 dark:text-[#f7f9ff]/60 hover:pr-8 transition-all pr-6 py-3 font-['Cairo'] text-md font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>لوحة القيادة</span>
+</a>
+<a class="flex items-center gap-3 text-[#091d2e]/60 dark:text-[#f7f9ff]/60 hover:pr-8 transition-all pr-6 py-3 font-['Cairo'] text-md font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>المواعيد</span>
+</a>
+<a class="flex items-center gap-3 text-[#091d2e]/60 dark:text-[#f7f9ff]/60 hover:pr-8 transition-all pr-6 py-3 font-['Cairo'] text-md font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>المرضى</span>
+</a>
+<a class="flex items-center gap-3 bg-gradient-to-l from-[#004e9f] to-[#0066cc] text-white rounded-l-full my-1 mr-4 pr-6 py-3 shadow-lg font-['Cairo'] text-md font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="mail" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span>الرسائل</span>
+</a>
+<a class="flex items-center gap-3 text-[#091d2e]/60 dark:text-[#f7f9ff]/60 hover:pr-8 transition-all pr-6 py-3 font-['Cairo'] text-md font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>الوصفات</span>
+</a>
+<a class="flex items-center gap-3 text-[#091d2e]/60 dark:text-[#f7f9ff]/60 hover:pr-8 transition-all pr-6 py-3 font-['Cairo'] text-md font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>التقارير</span>
+</a>
+<a class="flex items-center gap-3 text-[#091d2e]/60 dark:text-[#f7f9ff]/60 hover:pr-8 transition-all pr-6 py-3 font-['Cairo'] text-md font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>الإعدادات</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl flex items-center justify-center gap-2 font-bold mb-6 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>موعد جديد</span>
+</button>
+<div class="flex items-center gap-3 px-4 py-4 mb-4 bg-surface-container-high rounded-2xl">
+<img alt="Clinic Admin" class="w-10 h-10 rounded-full object-cover" data-alt="professional male doctor portrait with short hair and glasses in white lab coat smiling warmly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNr0YqJuAKh0bQOc65AiAMYxviQzSTPVnJ0Q3arvjwpwZ7eoAvd3a16aETdY5_CATVjnIAn_6BXfOyoHaAXM7NuE0r1zT_R0_KNiccpGNyS3rtWhsymep4U9efuy_QZ8x9smieOUc9h7nVOJqLEO1KcvMYxjuLzcUqWJ4z7rd5SkJ1ayDkIgQ42SmrXVGlUVWFApSUa71Z-NhuDQz_5Hv3NU_KaYSZd1wz28wATppzJ9qu68CtBFawSBMx3oY816YI4Swl1SyOSdqL"/>
+<div class="flex flex-col overflow-hidden">
+<span class="text-on-surface font-bold text-sm truncate">د. أحمد علي</span>
+<span class="text-on-surface-variant text-xs truncate">مدير النظام</span>
+</div>
+</div>
+<a class="flex items-center gap-3 text-[#091d2e]/60 dark:text-[#f7f9ff]/60 hover:pr-8 transition-all pr-6 py-3 font-['Cairo'] text-md font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>تسجيل خروج</span>
+</a>
+</div>
+</div>
+</aside>
+<main class="mr-72 h-screen flex flex-col bg-surface overflow-hidden">
+<header class="h-20 flex items-center justify-between px-10 bg-surface-container-lowest/80 backdrop-blur-xl z-10">
+<div class="flex items-center gap-4">
+<h1 class="text-2xl font-black font-headline tracking-tight text-primary">مركز المراسلة</h1>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold">12 غير مقروءة</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-outline cursor-pointer group-hover:text-primary transition-colors" data-icon="search">search</span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-tertiary border-2 border-surface-container-lowest rounded-full"></span>
+</div>
+</div>
+</header>
+<section class="flex-1 flex overflow-hidden">
+<div class="w-96 flex flex-col bg-surface-container-low border-l border-outline-variant/15">
+<div class="p-6">
+<div class="flex gap-2 p-1 bg-surface-container-high rounded-lg mb-4">
+<button class="flex-1 py-2 text-xs font-bold bg-white text-primary rounded shadow-sm">الكل</button>
+<button class="flex-1 py-2 text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">عاجل</button>
+<button class="flex-1 py-2 text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">أرشفة</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide space-y-px">
+<div class="group px-6 py-5 bg-white cursor-pointer relative transition-all hover:bg-surface-container-high">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex gap-4">
+<div class="relative flex-shrink-0">
+<img alt="Patient" class="w-12 h-12 rounded-full object-cover" data-alt="close-up portrait of a woman with curly hair looking calmly towards the camera with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyBC7Aen8rB2wsO0hXeqpbpw2JAGL1Zr0zIJr_yh0NOZujzr6PB_FGFPLrioTGdiEP-Bi_Ko1vl4PujlQODf0uVGMBvsiTo8dcOZR_AVBM6918yniQzfLIXEPcZF2_1ve3HS5eZV3zFq7IaTXj1praOW2lcHXLQkZm-0YyBdb37fHHzUMrqwpPooIsUdFdfqW_0oK0sW4m37RzyGozFIU4zYvHKXggbJWwELG1zSzc11azlC2SuMu70QCihY8p80sSkzMiJ6fFG3D9"/>
+<span class="absolute bottom-0 left-0 w-3 h-3 bg-secondary rounded-full border-2 border-white"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface truncate">سارة محمود</h3>
+<span class="text-[10px] text-on-surface-variant whitespace-nowrap">منذ ٢ د</span>
+</div>
+<p class="text-sm text-primary font-semibold truncate">دكتور، هل يمكنني تعديل موعد الأشعة؟</p>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full">استشارة</span>
+<span class="w-5 h-5 bg-primary text-white text-[10px] flex items-center justify-center rounded-full font-bold">2</span>
+</div>
+</div>
+</div>
+</div>
+<div class="group px-6 py-5 hover:bg-surface-container-high cursor-pointer transition-all">
+<div class="flex gap-4">
+<div class="relative flex-shrink-0">
+<img alt="Patient" class="w-12 h-12 rounded-full object-cover" data-alt="man in blue business shirt smiling with bright office lighting background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZzlFDizsAApZ7bPuDXkjA9fRuZcumxMJcgx7n63hEjb4-vvBXjCNYHB8yCfwfDoqWWM1CfqOHxBdVD8fklRqFvNuyn1WVxtwKUYl5hk5yt3SvXVDjO7Qf-kHITCODcFcsR7mMYKaXFGJ0C_Pbp1MhjVyVKJ8EDmMA5PIZMALn7sr07X4vdB0dnk8C2njSEWSH665eBBwnh6RtQEtM2OvYFGN3mOH8b_qz2TSLA6jUROufCoe5rlmuisENIYHXpjXUHpPpfqnzrhiT"/>
+<span class="absolute bottom-0 left-0 w-3 h-3 bg-outline rounded-full border-2 border-white"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface truncate">محمد خالد</h3>
+<span class="text-[10px] text-on-surface-variant whitespace-nowrap">منذ ساعة</span>
+</div>
+<p class="text-sm text-on-surface-variant truncate">لقد قمت بإرسال نتائج تحاليل الدم المطلوبة...</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="attachment">attachment</span>
+<span class="text-[10px] text-on-surface-variant">ملف مرفق</span>
+</div>
+</div>
+</div>
+</div>
+<div class="group px-6 py-5 hover:bg-surface-container-high cursor-pointer transition-all">
+<div class="flex gap-4">
+<img alt="Patient" class="w-12 h-12 rounded-full object-cover" data-alt="young man with short haircut in grey casual sweater looking forward friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARy4e1pvPoCcQwkk2O7FairvjxkG7AEjsDRPIfx-b-IuJDSSJ1pIFjhWq0GpRO0ug1S3RPyGo3_sX8knLdOS2f02UMiev7xR-S12_5JVgOVNxldmIfOFszU9ATpgcBatI2ATW_BUQH1uGTsF8_RWVI3xNs_Oi_JupqXgSZXxoksMK8Q6_5OQ6j2cvzJiCx-DjVBAWscfY3uhkzpfl1dyPcIhXw8GKMaD8YD5d_HbsOlFmxLneAo6-vH70Q1Qsodg1D8Z3em9qWYB3l"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface truncate">يوسف عمر</h3>
+<span class="text-[10px] text-on-surface-variant whitespace-nowrap">١٠:٣٠ ص</span>
+</div>
+<p class="text-sm text-on-surface-variant truncate">شكراً جزيلاً دكتور، سأبدأ في تناول الدواء اليوم.</p>
+</div>
+</div>
+</div>
+<div class="group px-6 py-5 hover:bg-surface-container-high cursor-pointer transition-all">
+<div class="flex gap-4">
+<img alt="Patient" class="w-12 h-12 rounded-full object-cover" data-alt="middle aged woman with glasses smiling professionally in bright clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClt9vnqtlbU6saUqYbMV8G1UmCRkcJR1gmzEMlja54EGZlPF5Qz24ncYTwr1EeHVkbrC0C9K35gKDZpnp-sJnf7rZk7WF6TzdSolomGLuQKU-AbLrW8hH7B5hD665LUPwnUH9t7RmPfMSF5hQRy7DkaMdFfoAwTwlKv-arPxWufKVWneRRqIdhUEKC9QXCvNCXbikDzMb-rjQdE1D_bmVp4-hgf0snTgn-RqWSI0GIQTf2a4fOHCmY5g0qRuEvE-vnNt9RiUQc4G6N"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface truncate">ليلى عادل</h3>
+<span class="text-[10px] text-on-surface-variant whitespace-nowrap">أمس</span>
+</div>
+<p class="text-sm text-on-surface-variant truncate">هل النتائج جيدة؟ أشعر ببعض القلق بشأن نسبة السكر.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col bg-surface-container-lowest relative">
+<div class="h-20 px-8 flex items-center justify-between bg-surface-container-lowest/50 backdrop-blur-md border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Sara Mahmoud" class="w-10 h-10 rounded-full object-cover" data-alt="woman with soft gaze and warm lighting close up portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNtL3rMncMztVRyr0SLs3FjWE1CigNoan06SqhpXdXzJr2CZf377jaU8xOI1xAodqKM8QcngHzsDQHxXPwArqYp-W_ur5ZDSSdvi3KtFVo3TixWtSrGDi5CNejExAetV-LdxBnn-Zs38s4VIcnPd8tNpd7asE7iOFdhW4sWuhd8XaZ5z9RFu59QVMtwzcZn6go04g3NJJkNpVgsTX2YFPTE7nU2zkoZwu2SFTOYUMF4XYCzGQOU2vARKQL-TJN5Vt9pNPWEX0w3eVq"/>
+<span class="absolute bottom-0 left-0 w-2.5 h-2.5 bg-secondary rounded-full border-2 border-white"></span>
+</div>
+<div>
+<h2 class="font-bold text-on-surface text-lg">سارة محمود</h2>
+<p class="text-[10px] text-secondary font-medium">نشط الآن</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-outline hover:text-primary hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+</button>
+<button class="p-2 text-outline hover:text-primary hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="p-2 text-outline hover:text-primary hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-8 space-y-8 scrollbar-hide">
+<div class="flex justify-center">
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] px-4 py-1 rounded-full font-bold">اليوم، ٢٣ أكتوبر</span>
+</div>
+<div class="flex gap-4 max-w-[80%]">
+<img alt="Patient" class="w-8 h-8 rounded-full flex-shrink-0 mt-1" data-alt="woman's face soft focus professional portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSTJSk0fm7czMlqUzg75kGV_hzAnGOTpB3teobPZP3QRcn23pZKp8d2jRVLX2GTq11iwOd7WjfqaYvws5tnAvT6F-47uj-jHCmYXhYNdHBz0rdvBEzQI2TZXyIWpLobB2uDLbRTCpudZfXkaOonjWc4Rch5NpOHO0y2qF98stvHrHNmgtsUBDeq-6r64Neqiq_xFe1jEGl3e6pDp1vA4Q6bSKbthCuszlY-INk22F0c4MTkZtasmusMlwbSBY91oO2SyXRuk-jLOY1"/>
+<div class="space-y-2">
+<div class="bg-surface-container-high text-on-surface p-4 rounded-2xl rounded-tr-none shadow-sm">
+<p class="text-sm leading-relaxed">أهلاً دكتور، لقد ظهرت نتائج التحاليل التي طلبتها في تطبيق المعمل. هل يمكنك مراجعتها؟</p>
+</div>
+<span class="text-[10px] text-on-surface-variant px-1">١٠:١٥ ص</span>
+</div>
+</div>
+<div class="flex flex-row-reverse gap-4 max-w-[80%] mr-auto">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-white text-sm" data-icon="medical_services">medical_services</span>
+</div>
+<div class="space-y-2 text-left flex flex-col items-end">
+<div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tl-none shadow-lg">
+<p class="text-sm leading-relaxed rtl text-right">أهلاً سارة. نعم، سأقوم بمراجعتها فوراً. هل تشعرين بأي تحسن في الأعراض التي ذكرتها في المرة السابقة؟</p>
+</div>
+<span class="text-[10px] text-on-surface-variant px-1">١٠:١٨ ص</span>
+</div>
+</div>
+<div class="flex gap-4 max-w-[80%]">
+<img alt="Patient" class="w-8 h-8 rounded-full flex-shrink-0 mt-1" data-alt="woman portrait in clinical context" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDliwTLwewJ4rISWGp8pI5887mmqftRFiH7Ld3XdskvJ2WAuahGCaz89VuG2HF3q7DL9lDXtn_1wwKdtwma_ceSnvIlya3u02llEWjFpm9jTff03Gk-COS2a7SuVuT7H6MNLovR6QDC3F8wgyqEL8AakghWbxydBDt6r8Mk2RmKR98fvsCusm4x9zAxLwcNtx1NmHHxKxhNPNBG0w9yBkLYMsqHG4mDRJ7VmZW1XWRvsjSGYNlZQuAV_uLbJBdV58XdFTmu3HkzB6DW"/>
+<div class="space-y-2">
+<div class="bg-surface-container-high text-on-surface p-4 rounded-2xl rounded-tr-none shadow-sm">
+<p class="text-sm leading-relaxed">الحمد لله، هناك تحسن طفيف. ولكن لدي سؤال بخصوص موعد الأشعة غداً، هل يمكنني تأخيره لساعة واحدة؟</p>
+</div>
+<div class="bg-surface-container-high text-on-surface p-4 rounded-2xl rounded-tr-none shadow-sm mt-2">
+<p class="text-sm font-bold mb-2">دكتور، هل يمكنني تعديل موعد الأشعة؟</p>
+</div>
+<span class="text-[10px] text-on-surface-variant px-1">١٠:٢٠ ص</span>
+</div>
+</div>
+<div class="flex flex-row-reverse gap-4 max-w-[80%] mr-auto">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-white text-sm" data-icon="medical_services">medical_services</span>
+</div>
+<div class="space-y-2 text-left flex flex-col items-end">
+<div class="bg-primary/5 border border-primary/20 p-4 rounded-2xl flex items-center gap-4">
+<div class="bg-white p-2 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">خطة العلاج المحدثة.pdf</p>
+<p class="text-[10px] text-on-surface-variant">٢.٤ ميجابايت</p>
+</div>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+</button>
+</div>
+<div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tl-none shadow-lg">
+<p class="text-sm leading-relaxed rtl text-right">بالتأكيد، تم تعديل الموعد. سأرسل لكِ أيضاً تعليمات التحضير للأشعة كملف مرفق هنا.</p>
+</div>
+<span class="text-[10px] text-on-surface-variant px-1">١٠:٢٢ ص</span>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex items-end gap-4 max-w-4xl mx-auto">
+<div class="flex-1 bg-surface-container-low rounded-2xl p-2 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-sm font-body px-4 py-2 resize-none h-12 scrollbar-hide" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+<div class="flex items-center justify-between px-2 pb-1">
+<div class="flex items-center gap-2">
+<button class="p-2 text-outline hover:text-primary hover:bg-white rounded-lg transition-all" title="إرفاق ملف">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<button class="p-2 text-outline hover:text-primary hover:bg-white rounded-lg transition-all" title="صورة">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</button>
+<button class="p-2 text-outline hover:text-primary hover:bg-white rounded-lg transition-all" title="رموز تعبيرية">
+<span class="material-symbols-outlined" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-outline px-2">جاري الكتابة...</span>
+</div>
+</div>
+</div>
+<button class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-xl shadow-lg hover:shadow-primary/30 transition-all hover:scale-105 active:scale-95 group">
+<span class="material-symbols-outlined group-hover:translate-x-[-2px] transition-transform" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>
